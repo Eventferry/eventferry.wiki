@@ -8,6 +8,7 @@
 **Adapters**
 - [Postgres Adapter](Postgres-Adapter)
 - [MySQL Adapter](MySQL-Adapter)
+- [MSSQL Adapter](MSSQL-Adapter)
 - [Kafka Publisher](Kafka-Publisher)
 
 **Type & schema**

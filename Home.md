@@ -50,6 +50,7 @@ The README focuses on **quick start** + **what's possible**. This wiki is the lo
 - [[AWS MSK IAM]] — `@eventferry/kafka-iam` helper
 
 ### Operational features
+- [[Delivery Guarantees]] — what eventferry promises end-to-end, and the patterns it deliberately doesn't implement
 - [[Transactions and EOS]] — idempotent vs transactional, fenced-restart, multi-instance strategy
 - [[Admin Operations]] — `publisher.admin()`, `ensureTopics`, `validateTopicsOnConnect`
 - [[Observability]] — OTel tracing, hooks, librdkafka stats, health checks

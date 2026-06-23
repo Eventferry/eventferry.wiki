@@ -20,6 +20,7 @@
 - [AWS MSK IAM](AWS-MSK-IAM)
 
 **Operational**
+- [Delivery Guarantees](Delivery-Guarantees)
 - [Transactions and EOS](Transactions-and-EOS)
 - [Admin Operations](Admin-Operations)
 - [Observability](Observability)

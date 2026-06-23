@@ -152,10 +152,13 @@ The default contract. If the relay calls `publisher.publish(batch)`, the broker 
 
 For exactly-once-to-broker semantics, opt into the transactional producer (`transactional: true, transactionalId: "..."`). See [[Transactions and EOS]] for the full story.
 
+A full map of what eventferry guarantees end-to-end — and which neighboring patterns (publish-then-commit, queue-first, disk-WAL) it deliberately doesn't implement — lives on [[Delivery Guarantees]].
+
 ---
 
 ## Reading the rest of the wiki
 
+- **See the end-to-end delivery contract** → [[Delivery Guarantees]]
 - **Configure the store** → [[Postgres Adapter]] or [[MySQL Adapter]]
 - **Configure the publisher** → [[Kafka Publisher]]
 - **Make events typed end-to-end** → [[Type-Safe Events]]

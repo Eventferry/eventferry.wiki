@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/transactions-and-eos](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/transactions-and-eos](https://eventferry.github.io/eventferry/transactions-and-eos)
 
 Idempotent vs transactional producers, the **fenced restart** path, multi-instance EOS strategy, and the `transactional.id` rules you cannot break without losing exactly-once.
 
@@ -186,6 +186,6 @@ Fires when `sendBatch`'s inner abort path runs (mid-batch driver error, broker r
 
 ## What's next
 
-- **General error classification** → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling)
-- **Consumer-side `read_committed` recommendation** → [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events)
-- **Production rollout checklist** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
+- **General error classification** → [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling)
+- **Consumer-side `read_committed` recommendation** → [Consuming Events](https://eventferry.github.io/eventferry/consuming-events)
+- **Production rollout checklist** → [Operations Guide](https://eventferry.github.io/eventferry/operations-guide)

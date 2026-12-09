@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/sql-server-cdc-to-kafka](https://sametgoktepe.github.io/eventferry/sql-server-cdc-to-kafka)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/sql-server-cdc-to-kafka](https://eventferry.github.io/eventferry/sql-server-cdc-to-kafka)
 
 SQL Server (Azure SQL DB / Managed Instance / on-prem 2016 SP1+) outbox store and migration SQL. Mirrors the `@eventferry/postgres` and `@eventferry/mysql` adapters — same `OutboxStore` contract, T-SQL-flavored claim query and reaper, with the locking hints SQL Server actually needs under RCSI.
 
@@ -366,15 +366,15 @@ const relay = new Relay({
 });
 ```
 
-Full coverage → [Observability](https://sametgoktepe.github.io/eventferry/observability).
+Full coverage → [Observability](https://eventferry.github.io/eventferry/observability).
 
 ---
 
 ## What's next
 
-- **The Postgres equivalent for comparison** → [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka)
-- **The MySQL equivalent for comparison** → [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
-- **Conceptual model — claim, head-of-aggregate, reaper** → [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs)
-- **Configure the publisher** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
-- **Production tuning, retention, alerting** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
-- **Failure modes and recovery** → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling)
+- **The Postgres equivalent for comparison** → [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka)
+- **The MySQL equivalent for comparison** → [MySQL Adapter](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka)
+- **Conceptual model — claim, head-of-aggregate, reaper** → [Core Concepts](https://eventferry.github.io/eventferry/transactional-outbox-nodejs)
+- **Configure the publisher** → [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher)
+- **Production tuning, retention, alerting** → [Operations Guide](https://eventferry.github.io/eventferry/operations-guide)
+- **Failure modes and recovery** → [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling)

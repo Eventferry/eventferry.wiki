@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/migrations-and-upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/migrations-and-upgrades](https://eventferry.github.io/eventferry/migrations-and-upgrades)
 
 Schema migrations for the outbox table, version upgrade rules across `@eventferry/*` packages, and the changeset workflow we use to ship releases.
 
@@ -128,6 +128,6 @@ If you forked eventferry and renamed the namespace (e.g. `@yourorg/outbox-core`)
 
 ## What's next
 
-- **Production rollout checklist** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
-- **Specific upgrade incident recipes** → [Troubleshooting](https://sametgoktepe.github.io/eventferry/troubleshooting)
-- **Roadmap items that may affect future migrations** → [Roadmap](https://sametgoktepe.github.io/eventferry/roadmap)
+- **Production rollout checklist** → [Operations Guide](https://eventferry.github.io/eventferry/operations-guide)
+- **Specific upgrade incident recipes** → [Troubleshooting](https://eventferry.github.io/eventferry/troubleshooting)
+- **Roadmap items that may affect future migrations** → [Roadmap](https://eventferry.github.io/eventferry/roadmap)

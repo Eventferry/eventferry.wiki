@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/packages](https://sametgoktepe.github.io/eventferry/packages)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/packages](https://eventferry.github.io/eventferry/packages)
 
 eventferry is a small monorepo of focused packages, each on **independent SemVer**. Pick exactly the ones you need; nothing is forced on you transitively. Every adapter declares its native client (`pg`, `mysql2`, `kafkajs`, `@confluentinc/kafka-javascript`, `@kafkajs/confluent-schema-registry`, `aws-msk-iam-sasl-signer-js`) as an **optional peer dependency** so your install footprint matches your actual surface area.
 
@@ -145,7 +145,7 @@ npm i @eventferry/schema-registry @kafkajs/confluent-schema-registry
 - You want schema evolution checks (backwards / forwards compatibility) enforced by the registry.
 
 **When NOT:**
-- Pure JSON consumers in the same monorepo as your producer. `defineOutbox(registry).decode()` gives you typed payloads without a registry — see [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events).
+- Pure JSON consumers in the same monorepo as your producer. `defineOutbox(registry).decode()` gives you typed payloads without a registry — see [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events).
 - A non-Confluent registry (Apicurio, AWS Glue). Those need separate adapters; the wire format differs.
 
 ---
@@ -206,6 +206,6 @@ Mixing a `@eventferry/core@3.x` with `@eventferry/postgres@2.x` is flagged by np
 
 ## What's next
 
-- **Configure your store** → [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka) or [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
-- **Configure the publisher** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
-- **Stitch them together with type safety** → [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events)
+- **Configure your store** → [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka) or [MySQL Adapter](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka)
+- **Configure the publisher** → [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher)
+- **Stitch them together with type safety** → [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events)

@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/mysql-binlog-to-kafka](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka)
 
 MySQL 8+ / MariaDB 10.6+ store, migration SQL, and the binlog-driven relay. Mirrors `@eventferry/postgres` surface — same `OutboxStore` contract, MySQL-flavored claim query and reaper.
 
@@ -227,12 +227,12 @@ const relay = new Relay({
 });
 ```
 
-Full coverage → [Observability](https://sametgoktepe.github.io/eventferry/observability).
+Full coverage → [Observability](https://eventferry.github.io/eventferry/observability).
 
 ---
 
 ## What's next
 
-- **The Postgres equivalent for comparison** → [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka)
-- **Configure the publisher** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
-- **Production tuning** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
+- **The Postgres equivalent for comparison** → [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka)
+- **Configure the publisher** → [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher)
+- **Production tuning** → [Operations Guide](https://eventferry.github.io/eventferry/operations-guide)

@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/transactional-outbox-nodejs](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/transactional-outbox-nodejs](https://eventferry.github.io/eventferry/transactional-outbox-nodejs)
 
 The three things eventferry is doing under the hood, in plain language: **the outbox pattern**, the **three components** that implement it, and the **invariants** they uphold. Read this once before any other page — every later section assumes you know which actor owns which step.
 
@@ -84,7 +84,7 @@ The relay knows nothing about Kafka either — it sees a `Publisher` interface a
 
 Talks to the broker. `KafkaPublisher` is the built-in implementation; it wraps either `kafkajs` (pure JS) or `@confluentinc/kafka-javascript` (librdkafka) — your choice via `driver: "kafkajs" | "confluent"`.
 
-The publisher classifies errors (retriable / poison / fatal / fenced / backpressure / quota), routes dead-lettered messages to `${topic}.dlq` with enriched headers, and exposes hooks for OpenTelemetry / logging / health checks. See [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher) for the full surface.
+The publisher classifies errors (retriable / poison / fatal / fenced / backpressure / quota), routes dead-lettered messages to `${topic}.dlq` with enriched headers, and exposes hooks for OpenTelemetry / logging / health checks. See [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher) for the full surface.
 
 ---
 
@@ -153,17 +153,17 @@ Default `claimTimeoutMs: 60_000`. Tune it so it's larger than your slowest typic
 
 The default contract. If the relay calls `publisher.publish(batch)`, the broker either acks (row → done) or rejects (row → failed → retry → eventually DLQ). The only way an event row never reaches the broker is if it's poison from the start (`MESSAGE_TOO_LARGE`) or rejected by authentication — both go straight to DLQ, where you can ticket / replay / investigate.
 
-For exactly-once-to-broker semantics, opt into the transactional producer (`transactional: true, transactionalId: "..."`). See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos) for the full story.
+For exactly-once-to-broker semantics, opt into the transactional producer (`transactional: true, transactionalId: "..."`). See [Transactions and EOS](https://eventferry.github.io/eventferry/transactions-and-eos) for the full story.
 
-A full map of what eventferry guarantees end-to-end — and which neighboring patterns (publish-then-commit, queue-first, disk-WAL) it deliberately doesn't implement — lives on [Delivery Guarantees](https://sametgoktepe.github.io/eventferry/delivery-guarantees).
+A full map of what eventferry guarantees end-to-end — and which neighboring patterns (publish-then-commit, queue-first, disk-WAL) it deliberately doesn't implement — lives on [Delivery Guarantees](https://eventferry.github.io/eventferry/delivery-guarantees).
 
 ---
 
 ## Reading the rest of the wiki
 
-- **See the end-to-end delivery contract** → [Delivery Guarantees](https://sametgoktepe.github.io/eventferry/delivery-guarantees)
-- **Configure the store** → [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka) or [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
-- **Configure the publisher** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
-- **Make events typed end-to-end** → [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events)
-- **Classify failures correctly** → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling)
-- **Run multiple relays in production** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
+- **See the end-to-end delivery contract** → [Delivery Guarantees](https://eventferry.github.io/eventferry/delivery-guarantees)
+- **Configure the store** → [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka) or [MySQL Adapter](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka)
+- **Configure the publisher** → [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher)
+- **Make events typed end-to-end** → [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events)
+- **Classify failures correctly** → [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling)
+- **Run multiple relays in production** → [Operations Guide](https://eventferry.github.io/eventferry/operations-guide)

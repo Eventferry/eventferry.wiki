@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/api-reference](https://sametgoktepe.github.io/eventferry/api-reference)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/api-reference](https://eventferry.github.io/eventferry/api-reference)
 
 Public exports per package. This is a typed-reference index — for narrative explanations, follow the links into the deeper pages.
 
@@ -46,9 +46,9 @@ import {
 
 | Surface | Page |
 |---|---|
-| `Relay` + retry / DLQ config | [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs), [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling), [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue) |
-| `defineOutbox`, `OutboxValidationError` | [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events) |
-| `PublishErrorKind` taxonomy | [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling) |
+| `Relay` + retry / DLQ config | [Core Concepts](https://eventferry.github.io/eventferry/transactional-outbox-nodejs), [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling), [Dead-Letter Queue](https://eventferry.github.io/eventferry/dead-letter-queue) |
+| `defineOutbox`, `OutboxValidationError` | [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events) |
+| `PublishErrorKind` taxonomy | [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling) |
 
 ---
 
@@ -68,7 +68,7 @@ import {
 } from "@eventferry/postgres";
 ```
 
-Page: [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka)
+Page: [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka)
 
 ---
 
@@ -85,7 +85,7 @@ import {
 } from "@eventferry/mysql";
 ```
 
-Page: [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
+Page: [MySQL Adapter](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka)
 
 ---
 
@@ -158,14 +158,14 @@ import {
 
 | Surface | Page |
 |---|---|
-| `KafkaPublisher` configuration | [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher) |
-| `TlsConfig`, `SaslConfig` | [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls) |
-| `ProducerBehaviorConfig` knobs | [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher) |
-| `KafkaPublisherHooks`, `KafkaTracer` | [Observability](https://sametgoktepe.github.io/eventferry/observability) |
-| `KafkaAdmin`, `TopicCreateSpec`, etc. | [Admin Operations](https://sametgoktepe.github.io/eventferry/admin-operations) |
-| `HealthStatus` | [Observability](https://sametgoktepe.github.io/eventferry/observability) |
-| `decode`, `extractTraceContext` | [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events) |
-| `classifyKafkajsError`, `classifyConfluentError` | [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling) |
+| `KafkaPublisher` configuration | [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher) |
+| `TlsConfig`, `SaslConfig` | [Authentication and TLS](https://eventferry.github.io/eventferry/authentication-and-tls) |
+| `ProducerBehaviorConfig` knobs | [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher) |
+| `KafkaPublisherHooks`, `KafkaTracer` | [Observability](https://eventferry.github.io/eventferry/observability) |
+| `KafkaAdmin`, `TopicCreateSpec`, etc. | [Admin Operations](https://eventferry.github.io/eventferry/admin-operations) |
+| `HealthStatus` | [Observability](https://eventferry.github.io/eventferry/observability) |
+| `decode`, `extractTraceContext` | [Consuming Events](https://eventferry.github.io/eventferry/consuming-events) |
+| `classifyKafkajsError`, `classifyConfluentError` | [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling) |
 
 ---
 
@@ -183,7 +183,7 @@ import {
 } from "@eventferry/schema-registry";
 ```
 
-Page: [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry)
+Page: [Schema Registry](https://eventferry.github.io/eventferry/schema-registry)
 
 ---
 
@@ -197,7 +197,7 @@ import {
 } from "@eventferry/kafka-iam";
 ```
 
-Page: [AWS MSK IAM](https://sametgoktepe.github.io/eventferry/aws-msk-iam)
+Page: [AWS MSK IAM](https://eventferry.github.io/eventferry/aws-msk-iam)
 
 ---
 
@@ -219,7 +219,7 @@ import {
 
 `@eventferry/kafka-iam` is **not** re-exported by `@eventferry/all` (AWS-specific). Install separately if needed.
 
-Page: [Packages](https://sametgoktepe.github.io/eventferry/packages)
+Page: [Packages](https://eventferry.github.io/eventferry/packages)
 
 ---
 
@@ -308,7 +308,7 @@ type PublishErrorKind =
   | "fenced";        // producer epoch fenced
 ```
 
-Full mapping table → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling).
+Full mapping table → [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling).
 
 ---
 
@@ -323,4 +323,4 @@ interface HealthStatus {
 }
 ```
 
-`publisher.healthCheck({ timeoutMs })` returns this. See [Observability](https://sametgoktepe.github.io/eventferry/observability).
+`publisher.healthCheck({ timeoutMs })` returns this. See [Observability](https://eventferry.github.io/eventferry/observability).

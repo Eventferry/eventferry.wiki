@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/](https://sametgoktepe.github.io/eventferry/)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/](https://eventferry.github.io/eventferry/)
 
 Welcome to the **eventferry** wiki — a transactional outbox toolkit for **Postgres / MySQL** with a hardened **Kafka / Redpanda** publisher.
 
@@ -35,41 +35,41 @@ The README focuses on **quick start** + **what's possible**. This wiki is the lo
 ## Table of contents
 
 ### Get going
-- [Getting Started](https://sametgoktepe.github.io/eventferry/getting-started) — install + 30-second demo
-- [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs) — outbox pattern, relay, store, publisher
-- [Packages](https://sametgoktepe.github.io/eventferry/packages) — what each `@eventferry/*` package does and when to pull it in
+- [Getting Started](https://eventferry.github.io/eventferry/getting-started) — install + 30-second demo
+- [Core Concepts](https://eventferry.github.io/eventferry/transactional-outbox-nodejs) — outbox pattern, relay, store, publisher
+- [Packages](https://eventferry.github.io/eventferry/packages) — what each `@eventferry/*` package does and when to pull it in
 
 ### Adapters
-- [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka)
-- [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
-- [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
+- [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka)
+- [MySQL Adapter](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka)
+- [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher)
 
 ### Type & schema
-- [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events) — `defineOutbox(registry)`
-- [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry) — Avro / Protobuf / JSON Schema
+- [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events) — `defineOutbox(registry)`
+- [Schema Registry](https://eventferry.github.io/eventferry/schema-registry) — Avro / Protobuf / JSON Schema
 
 ### Security & connection
-- [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls) — mTLS, SASL/PLAIN, SCRAM, OAUTHBEARER, dev-cluster recipes
-- [AWS MSK IAM](https://sametgoktepe.github.io/eventferry/aws-msk-iam) — `@eventferry/kafka-iam` helper
+- [Authentication and TLS](https://eventferry.github.io/eventferry/authentication-and-tls) — mTLS, SASL/PLAIN, SCRAM, OAUTHBEARER, dev-cluster recipes
+- [AWS MSK IAM](https://eventferry.github.io/eventferry/aws-msk-iam) — `@eventferry/kafka-iam` helper
 
 ### Operational features
-- [Delivery Guarantees](https://sametgoktepe.github.io/eventferry/delivery-guarantees) — what eventferry promises end-to-end, and the patterns it deliberately doesn't implement
-- [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos) — idempotent vs transactional, fenced-restart, multi-instance strategy
-- [Admin Operations](https://sametgoktepe.github.io/eventferry/admin-operations) — `publisher.admin()`, `ensureTopics`, `validateTopicsOnConnect`
-- [Observability](https://sametgoktepe.github.io/eventferry/observability) — OTel tracing, hooks, librdkafka stats, health checks
-- [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events) — `decode`, `extractTraceContext`, typed payload via registry
-- [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue) — enriched headers, routing recipe
-- [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling) — `errorKind` taxonomy, backpressure, quota
+- [Delivery Guarantees](https://eventferry.github.io/eventferry/delivery-guarantees) — what eventferry promises end-to-end, and the patterns it deliberately doesn't implement
+- [Transactions and EOS](https://eventferry.github.io/eventferry/transactions-and-eos) — idempotent vs transactional, fenced-restart, multi-instance strategy
+- [Admin Operations](https://eventferry.github.io/eventferry/admin-operations) — `publisher.admin()`, `ensureTopics`, `validateTopicsOnConnect`
+- [Observability](https://eventferry.github.io/eventferry/observability) — OTel tracing, hooks, librdkafka stats, health checks
+- [Consuming Events](https://eventferry.github.io/eventferry/consuming-events) — `decode`, `extractTraceContext`, typed payload via registry
+- [Dead-Letter Queue](https://eventferry.github.io/eventferry/dead-letter-queue) — enriched headers, routing recipe
+- [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling) — `errorKind` taxonomy, backpressure, quota
 
 ### Operations
-- [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide) — production checklist, scaling, retention, monitoring
-- [Migrations and Upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades)
-- [Troubleshooting](https://sametgoktepe.github.io/eventferry/troubleshooting)
+- [Operations Guide](https://eventferry.github.io/eventferry/operations-guide) — production checklist, scaling, retention, monitoring
+- [Migrations and Upgrades](https://eventferry.github.io/eventferry/migrations-and-upgrades)
+- [Troubleshooting](https://eventferry.github.io/eventferry/troubleshooting)
 
 ### Reference
-- [API Reference](https://sametgoktepe.github.io/eventferry/api-reference)
-- [FAQ](https://sametgoktepe.github.io/eventferry/faq)
-- [Roadmap](https://sametgoktepe.github.io/eventferry/roadmap)
+- [API Reference](https://eventferry.github.io/eventferry/api-reference)
+- [FAQ](https://eventferry.github.io/eventferry/faq)
+- [Roadmap](https://eventferry.github.io/eventferry/roadmap)
 
 ---
 
@@ -91,7 +91,7 @@ Each package follows independent SemVer. The `all` meta-package re-exports the c
 
 ## Project links
 
-- **Repository** — https://github.com/SametGoktepe/eventferry
-- **Issues** — https://github.com/SametGoktepe/eventferry/issues
+- **Repository** — https://github.com/Eventferry/eventferry
+- **Issues** — https://github.com/Eventferry/eventferry/issues
 - **Changelogs** — each package ships its own `CHANGELOG.md` in the npm tarball
 - **License** — MIT

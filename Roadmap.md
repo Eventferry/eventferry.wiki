@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/roadmap](https://sametgoktepe.github.io/eventferry/roadmap)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/roadmap](https://eventferry.github.io/eventferry/roadmap)
 
 What's shipped, what's planned, what's explicitly out of scope. Every roadmap item is either implemented or has a triage tier; items below the cut are demand-gated.
 
@@ -119,13 +119,13 @@ We'll build these when someone needs them and is willing to pilot:
 | **Minor** | Additive public API. New option with a backward-compatible default. |
 | **Major** | Renamed / removed public API, changed default, dropped Node major. Rare. |
 
-A major bump in any single package does NOT force majors elsewhere — independent SemVer. See [Migrations and Upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades) for the schema-diff policy across versions.
+A major bump in any single package does NOT force majors elsewhere — independent SemVer. See [Migrations and Upgrades](https://eventferry.github.io/eventferry/migrations-and-upgrades) for the schema-diff policy across versions.
 
 ---
 
 ## What's next
 
-- **Operational rollout** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
-- **Migration path between versions** → [Migrations and Upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades)
-- **Symptom-driven help** → [Troubleshooting](https://sametgoktepe.github.io/eventferry/troubleshooting)
-- **FAQ** → [FAQ](https://sametgoktepe.github.io/eventferry/faq)
+- **Operational rollout** → [Operations Guide](https://eventferry.github.io/eventferry/operations-guide)
+- **Migration path between versions** → [Migrations and Upgrades](https://eventferry.github.io/eventferry/migrations-and-upgrades)
+- **Symptom-driven help** → [Troubleshooting](https://eventferry.github.io/eventferry/troubleshooting)
+- **FAQ** → [FAQ](https://eventferry.github.io/eventferry/faq)

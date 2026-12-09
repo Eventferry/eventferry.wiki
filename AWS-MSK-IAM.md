@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/aws-msk-iam](https://sametgoktepe.github.io/eventferry/aws-msk-iam)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/aws-msk-iam](https://eventferry.github.io/eventferry/aws-msk-iam)
 
 AWS MSK exposes IAM auth via SASL/OAUTHBEARER — the bearer token is an AWS Signature V4 signature, not a JWT. `@eventferry/kafka-iam` wraps the official `aws-msk-iam-sasl-signer-js` library and gives you a one-liner `sasl` block for the publisher.
 
@@ -184,6 +184,6 @@ For a complete policy by feature, see [AWS MSK IAM docs](https://docs.aws.amazon
 
 ## What's next
 
-- **General OAUTHBEARER + other SASL mechanisms** → [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls)
-- **Producer config** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
-- **Multi-instance EOS on MSK** → [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
+- **General OAUTHBEARER + other SASL mechanisms** → [Authentication and TLS](https://eventferry.github.io/eventferry/authentication-and-tls)
+- **Producer config** → [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher)
+- **Multi-instance EOS on MSK** → [Transactions and EOS](https://eventferry.github.io/eventferry/transactions-and-eos)

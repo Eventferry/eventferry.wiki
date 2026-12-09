@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/postgres-to-kafka](https://sametgoktepe.github.io/eventferry/postgres-to-kafka)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/postgres-to-kafka](https://eventferry.github.io/eventferry/postgres-to-kafka)
 
 PostgreSQL 12+ store, migration SQL, and three relay flavors (polling, notify-waker, streaming). This page covers configuration, the schema, the claim query semantics, and the trade-offs between the relay variants.
 
@@ -247,13 +247,13 @@ const relay = new Relay({
 });
 ```
 
-Full hook list and tracing setup → [Observability](https://sametgoktepe.github.io/eventferry/observability).
+Full hook list and tracing setup → [Observability](https://eventferry.github.io/eventferry/observability).
 
 ---
 
 ## What's next
 
-- **The dual story for MySQL** → [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
-- **Configure the publisher** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
-- **Run multiple relays in production** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
-- **Understand the claim invariants** → [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs)
+- **The dual story for MySQL** → [MySQL Adapter](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka)
+- **Configure the publisher** → [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher)
+- **Run multiple relays in production** → [Operations Guide](https://eventferry.github.io/eventferry/operations-guide)
+- **Understand the claim invariants** → [Core Concepts](https://eventferry.github.io/eventferry/transactional-outbox-nodejs)

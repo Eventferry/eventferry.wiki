@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/getting-started](https://sametgoktepe.github.io/eventferry/getting-started)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/getting-started](https://eventferry.github.io/eventferry/getting-started)
 
 A working transactional outbox in 30 seconds. This page walks through Postgres → Kafka because that's the most common pairing; MySQL works identically with `@eventferry/mysql` and `@confluentinc/kafka-javascript` swaps in for the Confluent driver.
 
@@ -172,14 +172,14 @@ await consumer.run({
 
 The typed `event` came straight from the same Standard Schema registry. The producer **validated on enqueue**; the consumer **validates on decode**. Schema drift between sides is impossible by construction.
 
-See [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events) for the full consumer guide, [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue) for DLQ recipes.
+See [Consuming Events](https://eventferry.github.io/eventferry/consuming-events) for the full consumer guide, [Dead-Letter Queue](https://eventferry.github.io/eventferry/dead-letter-queue) for DLQ recipes.
 
 ---
 
 ## Where next
 
-- [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs) — what's actually happening in each step above
-- [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka) / [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka) — store options, the streaming/binlog relay, the notify waker
-- [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher) — driver choice, producer tuning, partitioning
-- [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls) — when your broker isn't on localhost
-- [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide) — production checklist before you ship
+- [Core Concepts](https://eventferry.github.io/eventferry/transactional-outbox-nodejs) — what's actually happening in each step above
+- [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka) / [MySQL Adapter](https://eventferry.github.io/eventferry/mysql-binlog-to-kafka) — store options, the streaming/binlog relay, the notify waker
+- [Kafka Publisher](https://eventferry.github.io/eventferry/kafka-publisher) — driver choice, producer tuning, partitioning
+- [Authentication and TLS](https://eventferry.github.io/eventferry/authentication-and-tls) — when your broker isn't on localhost
+- [Operations Guide](https://eventferry.github.io/eventferry/operations-guide) — production checklist before you ship

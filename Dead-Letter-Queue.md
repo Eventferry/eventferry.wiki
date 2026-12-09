@@ -1,5 +1,5 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/dead-letter-queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/dead-letter-queue](https://eventferry.github.io/eventferry/dead-letter-queue)
 
 Records that can't be published end up on a **dead-letter queue** topic with enriched headers describing why. This page covers what triggers DLQ routing, what the headers carry, and the canonical replay / triage recipes.
 
@@ -199,6 +199,6 @@ Alert on the rate of change, not absolute count — a single DLQ event is usuall
 
 ## What's next
 
-- **The full retry / classification picture** → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling)
-- **Decode patterns for the DLQ consumer** → [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events)
-- **Operational hooks + alerting** → [Observability](https://sametgoktepe.github.io/eventferry/observability)
+- **The full retry / classification picture** → [Reliability and Error Handling](https://eventferry.github.io/eventferry/reliability-and-error-handling)
+- **Decode patterns for the DLQ consumer** → [Consuming Events](https://eventferry.github.io/eventferry/consuming-events)
+- **Operational hooks + alerting** → [Observability](https://eventferry.github.io/eventferry/observability)

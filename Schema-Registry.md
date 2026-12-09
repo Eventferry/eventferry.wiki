@@ -1,9 +1,9 @@
 <!-- moved-to-docs -->
-> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/schema-registry](https://sametgoktepe.github.io/eventferry/schema-registry)
+> 📖 **This page has moved to the eventferry docs site:** [eventferry.github.io/eventferry/schema-registry](https://eventferry.github.io/eventferry/schema-registry)
 
 Confluent Schema Registry serializer — encode outbox payloads as **Avro / Protobuf / JSON Schema** in the Confluent wire format (magic byte `0x00` + 4-byte schema id + payload), instead of plain JSON. Drop in as the relay's `serializer` option.
 
-This is the right answer when your consumer stack is the JVM Confluent ecosystem (kafka-streams, kafka-connect, ksqlDB) or any client that expects the registry-encoded wire format. For pure-TS same-monorepo consumers, [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events) is lighter.
+This is the right answer when your consumer stack is the JVM Confluent ecosystem (kafka-streams, kafka-connect, ksqlDB) or any client that expects the registry-encoded wire format. For pure-TS same-monorepo consumers, [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events) is lighter.
 
 ---
 
@@ -201,7 +201,7 @@ JVM consumers use the Confluent `KafkaAvroDeserializer` and read the schema id f
 
 ## When NOT to use Schema Registry
 
-- **Pure JSON, same monorepo** — `defineOutbox(registry).decode()` is lighter and gives you typed payloads without registry infrastructure. See [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events).
+- **Pure JSON, same monorepo** — `defineOutbox(registry).decode()` is lighter and gives you typed payloads without registry infrastructure. See [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events).
 - **Apicurio Registry** — different REST API; needs a separate adapter (`@eventferry/schema-registry-apicurio` is on the roadmap if there's demand).
 - **AWS Glue Schema Registry** — different wire format; needs `@eventferry/schema-registry-aws` (also roadmap, demand-gated).
 
@@ -209,6 +209,6 @@ JVM consumers use the Confluent `KafkaAvroDeserializer` and read the schema id f
 
 ## What's next
 
-- **The lighter alternative for same-monorepo consumers** → [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events)
-- **Plug the serializer into the relay** → [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka) (the `serializer` option flows into `new Relay`)
-- **Consumer-side decode patterns** → [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events)
+- **The lighter alternative for same-monorepo consumers** → [Type-Safe Events](https://eventferry.github.io/eventferry/type-safe-events)
+- **Plug the serializer into the relay** → [Postgres Adapter](https://eventferry.github.io/eventferry/postgres-to-kafka) (the `serializer` option flows into `new Relay`)
+- **Consumer-side decode patterns** → [Consuming Events](https://eventferry.github.io/eventferry/consuming-events)

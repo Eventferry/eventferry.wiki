@@ -1,1 +1,1 @@
-[Docs](https://sametgoktepe.github.io/eventferry/) · [Repository](https://github.com/SametGoktepe/eventferry) · [Issues](https://github.com/SametGoktepe/eventferry/issues) · [npm: @eventferry/all](https://www.npmjs.com/package/@eventferry/all) · MIT
+[Docs](https://eventferry.github.io/eventferry/) · [Repository](https://github.com/Eventferry/eventferry) · [Issues](https://github.com/Eventferry/eventferry/issues) · [npm: @eventferry/all](https://www.npmjs.com/package/@eventferry/all) · MIT

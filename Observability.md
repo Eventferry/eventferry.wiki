@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/observability](https://sametgoktepe.github.io/eventferry/observability)
+
 OpenTelemetry tracing, lifecycle hooks, librdkafka stats, health checks. Everything you'd wire into your dashboards, alerts, and on-call runbooks.
 
 eventferry depends on **no observability package**. You bring the SDK; we expose typed adapter points.
@@ -229,6 +232,6 @@ Without a logger, the kafkajs driver falls back to `console.warn` for its diagno
 
 ## What's next
 
-- **End-to-end trace propagation on the consumer** → [[Consuming Events]]
-- **Error classification (`errorKind`)** → [[Reliability and Error Handling]]
-- **DLQ enrichment headers** → [[Dead-Letter Queue]]
+- **End-to-end trace propagation on the consumer** → [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events)
+- **Error classification (`errorKind`)** → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling)
+- **DLQ enrichment headers** → [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue)

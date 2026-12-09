@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/admin-operations](https://sametgoktepe.github.io/eventferry/admin-operations)
+
 `KafkaPublisher` exposes a typed admin surface for listing, describing, and provisioning topics — no need to install a second client just to bootstrap a topic in CI or a test.
 
 The admin surface is **deliberately a subset** of the full Kafka AdminClient. ACL management, quota inspection, and consumer-group operations are intentionally out of scope; reach for the raw driver admin when you need them.
@@ -124,6 +127,6 @@ Use the built-in kafkajs or confluent driver, or extend your custom driver.
 
 ## What's next
 
-- **Health checks** → [[Observability]]
-- **Production bootstrap checklist** → [[Operations Guide]]
-- **Configure the publisher** → [[Kafka Publisher]]
+- **Health checks** → [Observability](https://sametgoktepe.github.io/eventferry/observability)
+- **Production bootstrap checklist** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
+- **Configure the publisher** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)

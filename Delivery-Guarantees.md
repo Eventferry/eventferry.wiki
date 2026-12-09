@@ -1,4 +1,7 @@
-What eventferry promises end-to-end, where each guarantee is enforced, and which neighboring patterns it deliberately doesn't implement. Read this before [[Reliability and Error Handling]] (which details the *response* to failures) and [[Transactions and EOS]] (which details exactly-once on the Kafka side).
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/delivery-guarantees](https://sametgoktepe.github.io/eventferry/delivery-guarantees)
+
+What eventferry promises end-to-end, where each guarantee is enforced, and which neighboring patterns it deliberately doesn't implement. Read this before [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling) (which details the *response* to failures) and [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos) (which details exactly-once on the Kafka side).
 
 ---
 
@@ -45,7 +48,7 @@ try {
 }
 ```
 
-The `OutboxStore<Tx>` interface is generic over the transaction handle for exactly this reason — see [[Core Concepts]] §`OutboxStore<Tx>`.
+The `OutboxStore<Tx>` interface is generic over the transaction handle for exactly this reason — see [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs) §`OutboxStore<Tx>`.
 
 **Failure mode:** application crashes after the `INSERT` but before `COMMIT`. The DB rolls both back. No outbox row, no business data — consistent. No event published, no orphaned state — consistent.
 
@@ -57,21 +60,21 @@ The relay's `claimBatch` uses engine-specific locking so two concurrent relayers
 - **MySQL / MariaDB** — `SELECT ... FOR UPDATE SKIP LOCKED` (8.0.1+ / 10.6+)
 - **SQL Server** — `WITH (READCOMMITTEDLOCK, READPAST, UPDLOCK, ROWLOCK)`
 
-See the per-adapter pages ([[Postgres Adapter]], [[MySQL Adapter]], [[MSSQL Adapter]]) for the exact SQL and the gotchas (RCSI on SQL Server, page-lock escalation without `ROWLOCK`, MySQL 5.7 fallback).
+See the per-adapter pages ([Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka), [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka), [MSSQL Adapter](https://sametgoktepe.github.io/eventferry/sql-server-cdc-to-kafka)) for the exact SQL and the gotchas (RCSI on SQL Server, page-lock escalation without `ROWLOCK`, MySQL 5.7 fallback).
 
 **Failure mode:** relay crashes after claiming a row but before publishing. The `claimed_at` timestamp ages past the reaper threshold (default 30s); the reaper releases the claim and the next relay tick picks it up. **Strict per-aggregate ordering is preserved** because the reaper only releases rows whose aggregate has no `done` successors in flight.
 
 ### [3] Publish — retry with classification, then DLQ
 
-Every publish attempt produces a `PublishResult` with an `errorKind`. The relay reads `errorKind` to decide: retry / requeue / DLQ. Full taxonomy in [[Reliability and Error Handling]]:
+Every publish attempt produces a `PublishResult` with an `errorKind`. The relay reads `errorKind` to decide: retry / requeue / DLQ. Full taxonomy in [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling):
 
 - `retriable` → backoff + retry up to `maxAttempts`
 - `backpressure` → requeue **without** burning a retry attempt
 - `quota` → retry with `quotaMultiplier × backoff` (default 5x)
-- `fenced` → see [[Transactions and EOS]]
+- `fenced` → see [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
 - `fatal` / `poison` → straight to DLQ
 
-**Failure mode:** publish keeps failing past `maxAttempts`. Row moves to `dead` status, lands in DLQ. The DB write stays committed. **A failed publish never corrupts the source-of-truth.** Operator decides whether to replay from DLQ or accept the loss — see [[Dead-Letter Queue]].
+**Failure mode:** publish keeps failing past `maxAttempts`. Row moves to `dead` status, lands in DLQ. The DB write stays committed. **A failed publish never corrupts the source-of-truth.** Operator decides whether to replay from DLQ or accept the loss — see [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue).
 
 ### [4] Broker acks the write
 
@@ -85,9 +88,9 @@ new KafkaPublisher({
 });
 ```
 
-`acks: 0` (fire-and-forget) is documented as **incompatible with the outbox pattern** — the relay would mark rows `done` without proof the broker accepted them. The publisher accepts it but the docs flag it as a misconfiguration. See [[Transactions and EOS]] §`acks` and durability.
+`acks: 0` (fire-and-forget) is documented as **incompatible with the outbox pattern** — the relay would mark rows `done` without proof the broker accepted them. The publisher accepts it but the docs flag it as a misconfiguration. See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos) §`acks` and durability.
 
-For cross-record atomicity (5 records or none on the consumer side), opt into the **transactional producer** — see [[Transactions and EOS]].
+For cross-record atomicity (5 records or none on the consumer side), opt into the **transactional producer** — see [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos).
 
 ---
 
@@ -117,11 +120,11 @@ This is the **default** for at-least-once consumers in distributed systems liter
 
 ### Option B — `read_committed` + transactional producer
 
-Pair the transactional producer ([[Transactions and EOS]]) on the publish side with `isolation.level=read_committed` on the consumer side. Consumers only see events from **committed** Kafka transactions — partial batches are invisible.
+Pair the transactional producer ([Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)) on the publish side with `isolation.level=read_committed` on the consumer side. Consumers only see events from **committed** Kafka transactions — partial batches are invisible.
 
 This gives you cross-record atomicity (a batch is visible all-or-nothing) but **does not eliminate duplicates** from publish-side retries. You still need de-dup at the consumer for the strict exactly-once contract.
 
-See [[Consuming Events]] for the consumer-side code.
+See [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events) for the consumer-side code.
 
 ---
 
@@ -187,7 +190,7 @@ Use case where it's genuinely the right answer: writing to a read-only Postgres 
 
 Kafka's "exactly-once semantics" (EOS) — the transactional producer + `read_committed` consumer combination — provides **exactly-once stream processing within a Kafka topology**. For end-to-end delivery to a non-Kafka sink (your application logic, a database update, an external API call), the consumer still has to deduplicate on event id.
 
-eventferry implements the publish-side half (transactional producer, see [[Transactions and EOS]]); the consumer side is your responsibility.
+eventferry implements the publish-side half (transactional producer, see [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)); the consumer side is your responsibility.
 
 ---
 
@@ -218,7 +221,7 @@ Most defaults are the strong-guarantee position. Listed here so the choices are 
 | `claimBatchSize` (relay) | `100` | Batch unit for both claim and publish. With `transactional: true`, this is also the Kafka transaction unit. |
 | `reaperThresholdMs` (relay) | `30_000` | How long a claimed row can sit before the reaper releases it. Lower → faster recovery, higher → less risk of double-claim during slow publish. |
 
-See [[Operations Guide]] for the production tuning runbook.
+See [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide) for the production tuning runbook.
 
 ---
 
@@ -240,7 +243,7 @@ Relay (your process)
    │
    │ claim batch         ──── [2] SKIP LOCKED / READPAST
    │ publish to Kafka    ──── [3] retry + classify + DLQ
-   │   ↳ on fence        ──── see [[Transactions and EOS]]
+   │   ↳ on fence        ──── see [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
    │   ↳ on backpressure ──── requeue, no attempt burned
    │   ↳ on fatal/poison ──── DLQ immediately
    │ mark done           ──── only after broker ack
@@ -262,8 +265,8 @@ Break point analysis: at every arrow the next step can fail, and at every step t
 
 ## What's next
 
-- **How retries, backoff, and DLQ are classified** → [[Reliability and Error Handling]]
-- **Cross-record atomicity, fenced restart, multi-instance EOS** → [[Transactions and EOS]]
-- **Consumer-side de-dup, trace context, `read_committed`** → [[Consuming Events]]
-- **DLQ replay and inspection** → [[Dead-Letter Queue]]
-- **Production rollout checklist** → [[Operations Guide]]
+- **How retries, backoff, and DLQ are classified** → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling)
+- **Cross-record atomicity, fenced restart, multi-instance EOS** → [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
+- **Consumer-side de-dup, trace context, `read_committed`** → [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events)
+- **DLQ replay and inspection** → [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue)
+- **Production rollout checklist** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)

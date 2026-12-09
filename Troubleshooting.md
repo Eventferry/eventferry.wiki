@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/troubleshooting](https://sametgoktepe.github.io/eventferry/troubleshooting)
+
 Symptom → cause → fix. Each entry is a real failure mode users hit, with the diagnostic SQL / log line you should look for.
 
 ---
@@ -87,7 +90,7 @@ dlq-reason: Not authorized to write to topic [orders.created]
 
 The IAM / ACL identity the relay runs as doesn't have write permission on the target topic. This is a Terraform / IAM problem, not eventferry's.
 
-- (MSK IAM) Check the IAM policy includes `kafka-cluster:WriteData` on the topic ARN. See [[AWS MSK IAM]].
+- (MSK IAM) Check the IAM policy includes `kafka-cluster:WriteData` on the topic ARN. See [AWS MSK IAM](https://sametgoktepe.github.io/eventferry/aws-msk-iam).
 - (Confluent Cloud) Verify the API key ACL includes `WRITE` on the topic.
 - (Self-managed) Run `kafka-acls.sh --list --topic orders.created --principal User:CN=...`.
 
@@ -118,7 +121,7 @@ new KafkaPublisher({
 });
 ```
 
-DON'T enable `autoRecoverFromFence: true` on a multi-instance setup — it amplifies the loop. Leave it off, let the fence propagate, and rely on the unique-ID rule to make fences rare. See [[Transactions and EOS]].
+DON'T enable `autoRecoverFromFence: true` on a multi-instance setup — it amplifies the loop. Leave it off, let the fence propagate, and rely on the unique-ID rule to make fences rare. See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos).
 
 ---
 
@@ -140,7 +143,7 @@ KafkaJSSASLAuthenticationError: SASL PLAIN authentication failed: Invalid creden
 Match the error to a config fix:
 
 - `getaddrinfo ENOTFOUND` → wrong broker hostname. Check the bootstrap list.
-- `unable to verify the first certificate` → broker cert isn't signed by a CA the trust store knows. Pin your CA via `ssl.ca`. See [[Authentication and TLS]].
+- `unable to verify the first certificate` → broker cert isn't signed by a CA the trust store knows. Pin your CA via `ssl.ca`. See [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls).
 - `Invalid credentials` → check SASL username/password. For OAUTHBEARER, check the token your provider returns.
 
 ---
@@ -184,7 +187,7 @@ GRANT REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO ...
 
 ### Fix
 
-Anything not matching → fix the MySQL config or the user's grants. See [[MySQL Adapter]] for the canonical `[mysqld]` block.
+Anything not matching → fix the MySQL config or the user's grants. See [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka) for the canonical `[mysqld]` block.
 
 ---
 
@@ -207,7 +210,7 @@ ALTER SYSTEM SET wal_level = logical;
 
 On managed Postgres (RDS, Cloud SQL), the equivalent knob is a parameter group / flag toggle + a database restart. Check your provider's docs.
 
-If you can't change `wal_level`, use `PostgresNotifyWaker` instead — gives you sub-second wake without the cluster config requirement. See [[Postgres Adapter]].
+If you can't change `wal_level`, use `PostgresNotifyWaker` instead — gives you sub-second wake without the cluster config requirement. See [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka).
 
 ---
 

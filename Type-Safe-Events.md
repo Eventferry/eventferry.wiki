@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/type-safe-events](https://sametgoktepe.github.io/eventferry/type-safe-events)
+
 `defineOutbox(registry)` is the single declaration that gives you a **typed, validated** producer surface and a **symmetric** consumer surface — the same registry on both sides. Schema drift between producer and consumer becomes impossible by construction.
 
 Built on **Standard Schema** (Zod 3.24+, Valibot, ArkType, Effect Schema, anything). eventferry has **no validator dependency** — you bring your own.
@@ -117,7 +120,7 @@ The conventional way to share a contract between producer + consumer is Confluen
 - Refactor a payload field → renaming compiles at both ends.
 - Rename a topic → compile error everywhere it's used.
 
-When your consumer is in a different language (Go, Java, Python), reach for [[Schema Registry]]. When it's the same monorepo (or another TS service that can import a shared package), `defineOutbox` is the cheaper, lighter answer.
+When your consumer is in a different language (Go, Java, Python), reach for [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry). When it's the same monorepo (or another TS service that can import a shared package), `defineOutbox` is the cheaper, lighter answer.
 
 ---
 
@@ -186,6 +189,6 @@ await events.enqueue(client, "orders.created", {
 
 ## What's next
 
-- **Schema Registry for cross-language consumers** → [[Schema Registry]]
-- **Consumer-side recipes** → [[Consuming Events]]
-- **Where this validates inside the relay flow** → [[Core Concepts]]
+- **Schema Registry for cross-language consumers** → [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry)
+- **Consumer-side recipes** → [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events)
+- **Where this validates inside the relay flow** → [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs)

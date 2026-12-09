@@ -1,6 +1,9 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/kafka-publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
+
 `KafkaPublisher` is the `Publisher` interface implementation for `@eventferry/kafka`. It wraps either `kafkajs` or `@confluentinc/kafka-javascript` (librdkafka) and adds error classification, DLQ enrichment, OTel tracing, lifecycle hooks, admin operations, health checks, and producer-fenced recovery.
 
-This page covers the core configuration. Deeper subsurfaces live on their own pages — security on [[Authentication and TLS]], Schema Registry on [[Schema Registry]], EOS on [[Transactions and EOS]], OTel on [[Observability]], admin on [[Admin Operations]].
+This page covers the core configuration. Deeper subsurfaces live on their own pages — security on [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls), Schema Registry on [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry), EOS on [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos), OTel on [Observability](https://sametgoktepe.github.io/eventferry/observability), admin on [Admin Operations](https://sametgoktepe.github.io/eventferry/admin-operations).
 
 ---
 
@@ -127,7 +130,7 @@ When a record exhausts `retry.maxAttempts` or hits a `fatal` / `poison` error, t
 | `dlq-attempts` | How many tries the relay made |
 | `dlq-stack` (opt-in) | Truncated UTF-8 stack |
 
-Full DLQ consumer recipe → [[Dead-Letter Queue]].
+Full DLQ consumer recipe → [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue).
 
 ---
 
@@ -142,9 +145,9 @@ Every failed `PublishResult` carries an `errorKind`:
 | `poison` | Same as `fatal`. Reserved for record-level rejection (oversized, corrupt). |
 | `backpressure` | Requeue WITHOUT incrementing attempts; the producer buffer is full. |
 | `quota` | Retry with a longer backoff (`retry.quotaMultiplier`). |
-| `fenced` | The broker fenced this producer epoch. See [[Transactions and EOS]]. |
+| `fenced` | The broker fenced this producer epoch. See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos). |
 
-The publisher classifies natively via the kafkajs / librdkafka error tables. Full mapping → [[Reliability and Error Handling]].
+The publisher classifies natively via the kafkajs / librdkafka error tables. Full mapping → [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling).
 
 ---
 
@@ -201,8 +204,8 @@ Hooks are wrapped in try/catch — a misbehaving observer can never break publis
 
 ## What's next
 
-- **Security setup** → [[Authentication and TLS]]
-- **Exactly-once semantics** → [[Transactions and EOS]]
-- **Tracing + stats** → [[Observability]]
-- **Admin operations** → [[Admin Operations]]
-- **What the relay sees on the other side** → [[Consuming Events]]
+- **Security setup** → [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls)
+- **Exactly-once semantics** → [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
+- **Tracing + stats** → [Observability](https://sametgoktepe.github.io/eventferry/observability)
+- **Admin operations** → [Admin Operations](https://sametgoktepe.github.io/eventferry/admin-operations)
+- **What the relay sees on the other side** → [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events)

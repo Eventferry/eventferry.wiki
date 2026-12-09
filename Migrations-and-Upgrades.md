@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/migrations-and-upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades)
+
 Schema migrations for the outbox table, version upgrade rules across `@eventferry/*` packages, and the changeset workflow we use to ship releases.
 
 eventferry packages follow **independent SemVer** — a minor on `@eventferry/kafka` does not force a bump on `@eventferry/postgres`. This page tells you what's safe across versions and what to do when an upgrade needs schema work.
@@ -125,6 +128,6 @@ If you forked eventferry and renamed the namespace (e.g. `@yourorg/outbox-core`)
 
 ## What's next
 
-- **Production rollout checklist** → [[Operations Guide]]
-- **Specific upgrade incident recipes** → [[Troubleshooting]]
-- **Roadmap items that may affect future migrations** → [[Roadmap]]
+- **Production rollout checklist** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
+- **Specific upgrade incident recipes** → [Troubleshooting](https://sametgoktepe.github.io/eventferry/troubleshooting)
+- **Roadmap items that may affect future migrations** → [Roadmap](https://sametgoktepe.github.io/eventferry/roadmap)

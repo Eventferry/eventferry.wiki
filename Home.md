@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/](https://sametgoktepe.github.io/eventferry/)
+
 Welcome to the **eventferry** wiki — a transactional outbox toolkit for **Postgres / MySQL** with a hardened **Kafka / Redpanda** publisher.
 
 eventferry guarantees that every domain event written inside your business transaction reaches the broker exactly once, in the order your aggregate produced it, even when the broker is down, the relay process crashes, or a deploy rolls every replica at once. No dual-writes, no message loss, no out-of-order delivery on a per-aggregate basis.
@@ -32,41 +35,41 @@ The README focuses on **quick start** + **what's possible**. This wiki is the lo
 ## Table of contents
 
 ### Get going
-- [[Getting Started]] — install + 30-second demo
-- [[Core Concepts]] — outbox pattern, relay, store, publisher
-- [[Packages]] — what each `@eventferry/*` package does and when to pull it in
+- [Getting Started](https://sametgoktepe.github.io/eventferry/getting-started) — install + 30-second demo
+- [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs) — outbox pattern, relay, store, publisher
+- [Packages](https://sametgoktepe.github.io/eventferry/packages) — what each `@eventferry/*` package does and when to pull it in
 
 ### Adapters
-- [[Postgres Adapter]]
-- [[MySQL Adapter]]
-- [[Kafka Publisher]]
+- [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka)
+- [MySQL Adapter](https://sametgoktepe.github.io/eventferry/mysql-binlog-to-kafka)
+- [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
 
 ### Type & schema
-- [[Type-Safe Events]] — `defineOutbox(registry)`
-- [[Schema Registry]] — Avro / Protobuf / JSON Schema
+- [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events) — `defineOutbox(registry)`
+- [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry) — Avro / Protobuf / JSON Schema
 
 ### Security & connection
-- [[Authentication and TLS]] — mTLS, SASL/PLAIN, SCRAM, OAUTHBEARER, dev-cluster recipes
-- [[AWS MSK IAM]] — `@eventferry/kafka-iam` helper
+- [Authentication and TLS](https://sametgoktepe.github.io/eventferry/authentication-and-tls) — mTLS, SASL/PLAIN, SCRAM, OAUTHBEARER, dev-cluster recipes
+- [AWS MSK IAM](https://sametgoktepe.github.io/eventferry/aws-msk-iam) — `@eventferry/kafka-iam` helper
 
 ### Operational features
-- [[Delivery Guarantees]] — what eventferry promises end-to-end, and the patterns it deliberately doesn't implement
-- [[Transactions and EOS]] — idempotent vs transactional, fenced-restart, multi-instance strategy
-- [[Admin Operations]] — `publisher.admin()`, `ensureTopics`, `validateTopicsOnConnect`
-- [[Observability]] — OTel tracing, hooks, librdkafka stats, health checks
-- [[Consuming Events]] — `decode`, `extractTraceContext`, typed payload via registry
-- [[Dead-Letter Queue]] — enriched headers, routing recipe
-- [[Reliability and Error Handling]] — `errorKind` taxonomy, backpressure, quota
+- [Delivery Guarantees](https://sametgoktepe.github.io/eventferry/delivery-guarantees) — what eventferry promises end-to-end, and the patterns it deliberately doesn't implement
+- [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos) — idempotent vs transactional, fenced-restart, multi-instance strategy
+- [Admin Operations](https://sametgoktepe.github.io/eventferry/admin-operations) — `publisher.admin()`, `ensureTopics`, `validateTopicsOnConnect`
+- [Observability](https://sametgoktepe.github.io/eventferry/observability) — OTel tracing, hooks, librdkafka stats, health checks
+- [Consuming Events](https://sametgoktepe.github.io/eventferry/consuming-events) — `decode`, `extractTraceContext`, typed payload via registry
+- [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue) — enriched headers, routing recipe
+- [Reliability and Error Handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling) — `errorKind` taxonomy, backpressure, quota
 
 ### Operations
-- [[Operations Guide]] — production checklist, scaling, retention, monitoring
-- [[Migrations and Upgrades]]
-- [[Troubleshooting]]
+- [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide) — production checklist, scaling, retention, monitoring
+- [Migrations and Upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades)
+- [Troubleshooting](https://sametgoktepe.github.io/eventferry/troubleshooting)
 
 ### Reference
-- [[API Reference]]
-- [[FAQ]]
-- [[Roadmap]]
+- [API Reference](https://sametgoktepe.github.io/eventferry/api-reference)
+- [FAQ](https://sametgoktepe.github.io/eventferry/faq)
+- [Roadmap](https://sametgoktepe.github.io/eventferry/roadmap)
 
 ---
 

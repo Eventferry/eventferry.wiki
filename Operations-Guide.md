@@ -1,6 +1,9 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/operations-guide](https://sametgoktepe.github.io/eventferry/operations-guide)
+
 Everything that matters for running eventferry in production: rollout checklist, scaling many relays, retention, monitoring, common failure modes.
 
-This page assumes you've read [[Core Concepts]] and have a working setup. It's not a tutorial — it's the production runbook.
+This page assumes you've read [Core Concepts](https://sametgoktepe.github.io/eventferry/transactional-outbox-nodejs) and have a working setup. It's not a tutorial — it's the production runbook.
 
 ---
 
@@ -24,7 +27,7 @@ Tick before traffic hits the relay in production.
 - [ ] `idempotent: true` (default). No reason to disable outside debugging.
 - [ ] `validateTopicsOnConnect` populated with every topic the relay will publish to. Catches "topic doesn't exist" at startup instead of per-record later.
 - [ ] DLQ topics provisioned (same partition count and retention as the source — DLQ traffic is usually < 0.01% of source, but you want headroom for incidents).
-- [ ] (Transactional) `transactionalId` derived from per-instance runtime context. See [[Transactions and EOS]] for the multi-instance rules.
+- [ ] (Transactional) `transactionalId` derived from per-instance runtime context. See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos) for the multi-instance rules.
 - [ ] (Transactional) `autoRecoverFromFence` decision matches your instance count. Single instance → safe to enable. Multiple instances → leave off.
 
 ### Observability
@@ -203,15 +206,15 @@ Container orchestrators usually send `SIGTERM`, wait `terminationGracePeriodSeco
 |---|---|---|
 | Outbox depth growing, publish rate steady | Broker outage upstream | Check broker logs; relays will catch up when broker recovers. |
 | Outbox depth growing, no publishes happening | Relay crashed without restart | Check process supervisor; restart the relay. |
-| Steady DLQ flow | Misconfigured topic, auth issue, or schema mismatch | Triage by `dlq-error-class`. See [[Dead-Letter Queue]]. |
+| Steady DLQ flow | Misconfigured topic, auth issue, or schema mismatch | Triage by `dlq-error-class`. See [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue). |
 | Reaper repeatedly reclaiming the same row | Slow batch publish > `claimTimeoutMs` | Increase `claimTimeoutMs` or reduce `batchSize`. |
-| Producer fences in a loop | Two instances with same `transactionalId` | Make `transactionalId` unique per instance. See [[Transactions and EOS]]. |
+| Producer fences in a loop | Two instances with same `transactionalId` | Make `transactionalId` unique per instance. See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos). |
 | `validateTopicsOnConnect` fails after deploy | Topic not provisioned, name typo | Either provision the topic (Terraform) or fix the relay config. |
 
 ---
 
 ## What's next
 
-- **Troubleshooting recipes for specific symptoms** → [[Troubleshooting]]
-- **Migration playbook between versions** → [[Migrations and Upgrades]]
-- **API reference for every option mentioned above** → [[API Reference]]
+- **Troubleshooting recipes for specific symptoms** → [Troubleshooting](https://sametgoktepe.github.io/eventferry/troubleshooting)
+- **Migration playbook between versions** → [Migrations and Upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades)
+- **API reference for every option mentioned above** → [API Reference](https://sametgoktepe.github.io/eventferry/api-reference)

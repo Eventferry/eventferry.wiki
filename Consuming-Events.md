@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/consuming-events](https://sametgoktepe.github.io/eventferry/consuming-events)
+
 eventferry is publisher-only — your consumer is whatever Kafka client you already use. This page covers the two helpers that make the consumer side ergonomic and the canonical patterns for typed payloads, trace continuation, and DLQ routing.
 
 ---
@@ -94,7 +97,7 @@ await consumer.run({
 
 `events.decode(topic, bytes)` throws `OutboxValidationError` if the topic isn't in the registry or the payload doesn't match the schema. Same registry, both sides — schema drift is impossible by construction.
 
-For **cross-language consumers** (Go, Java, Python), skip this companion and use Confluent Schema Registry → [[Schema Registry]].
+For **cross-language consumers** (Go, Java, Python), skip this companion and use Confluent Schema Registry → [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry).
 
 ---
 
@@ -195,12 +198,12 @@ await dlqConsumer.run({
 });
 ```
 
-Full DLQ guide → [[Dead-Letter Queue]].
+Full DLQ guide → [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue).
 
 ---
 
 ## What's next
 
-- **DLQ routing details + replay patterns** → [[Dead-Letter Queue]]
-- **OTel span setup** → [[Observability]]
-- **Typed registry on the producer side** → [[Type-Safe Events]]
+- **DLQ routing details + replay patterns** → [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue)
+- **OTel span setup** → [Observability](https://sametgoktepe.github.io/eventferry/observability)
+- **Typed registry on the producer side** → [Type-Safe Events](https://sametgoktepe.github.io/eventferry/type-safe-events)

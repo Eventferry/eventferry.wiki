@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/faq](https://sametgoktepe.github.io/eventferry/faq)
+
 Common questions about eventferry — what it is, what it isn't, how it compares to alternatives, and recurring "should I…" judgment calls.
 
 ---
@@ -60,7 +63,7 @@ await prisma.$transaction(async (tx) => {
 });
 ```
 
-This is loosely typed but works. See [[Postgres Adapter]] for the canonical pattern (raw `pg` client).
+This is loosely typed but works. See [Postgres Adapter](https://sametgoktepe.github.io/eventferry/postgres-to-kafka) for the canonical pattern (raw `pg` client).
 
 A typed Prisma / Drizzle / TypeORM adapter package is on the roadmap — open an issue with your stack if you want it sooner.
 
@@ -78,7 +81,7 @@ The whole point of the outbox pattern is to make the event durable **inside the 
 
 eventferry's default is **at-least-once to the broker**: every committed change reaches Kafka, possibly with duplicates on retry. Combined with idempotent producer (default on), duplicates are deduplicated **on the wire**, so the broker only commits each record once per partition.
 
-For **end-to-end exactly-once** (producer-broker-consumer), opt into the transactional producer (`transactional: true, transactionalId: "..."`) and configure consumers with `isolation.level=read_committed`. See [[Transactions and EOS]].
+For **end-to-end exactly-once** (producer-broker-consumer), opt into the transactional producer (`transactional: true, transactionalId: "..."`) and configure consumers with `isolation.level=read_committed`. See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos).
 
 The outbox layer dedups on retry too — once a row is `done`, it stays `done`. So a relay restart that re-claims a row mid-publish doesn't produce a duplicate at the outbox layer.
 
@@ -93,7 +96,7 @@ const ordersStore = new PostgresStore({ pool, table: "outbox_orders" });
 const usersStore = new PostgresStore({ pool, table: "outbox_users" });
 ```
 
-Each gets its own relay, its own publisher, its own DLQ topics. Common pattern for high-volume systems → see [[Operations Guide]].
+Each gets its own relay, its own publisher, its own DLQ topics. Common pattern for high-volume systems → see [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide).
 
 ---
 
@@ -122,16 +125,16 @@ Yes to all. Each has its config quirks:
 
 - **Aurora / Cloud SQL** — set `wal_level=logical` via the parameter group if you want `PostgresStreamingRelay`.
 - **RDS MySQL / Aurora MySQL** — enable binlog via the parameter group for `MysqlBinlogRelay`.
-- **MSK** — IAM auth via [[AWS MSK IAM]]. Topic auto-create is OFF by default; use `validateTopicsOnConnect` or Terraform-provisioned topics.
+- **MSK** — IAM auth via [AWS MSK IAM](https://sametgoktepe.github.io/eventferry/aws-msk-iam). Topic auto-create is OFF by default; use `validateTopicsOnConnect` or Terraform-provisioned topics.
 - **Confluent Cloud** — SASL/PLAIN with the cluster API key. Schemas registered via the Cloud UI or Confluent CLI; use `autoRegister: false` in production.
 
 ---
 
 ## Is the schema versioned?
 
-The eventferry-emitted outbox table schema is versioned with the package itself. [[Migrations and Upgrades]] lists schema diffs per minor.
+The eventferry-emitted outbox table schema is versioned with the package itself. [Migrations and Upgrades](https://sametgoktepe.github.io/eventferry/migrations-and-upgrades) lists schema diffs per minor.
 
-Your event payload schemas (the things in `defineOutbox(registry)`) are versioned by **you** — eventferry doesn't enforce schema evolution rules. For runtime-enforced compatibility, use Schema Registry → [[Schema Registry]].
+Your event payload schemas (the things in `defineOutbox(registry)`) are versioned by **you** — eventferry doesn't enforce schema evolution rules. For runtime-enforced compatibility, use Schema Registry → [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry).
 
 ---
 
@@ -160,7 +163,7 @@ For the source-of-truth, the `.changeset/` directory in the repo accumulates pen
 
 The packages are TypeScript-first. The compiled output is plain ES modules + CJS — JS consumers work fine, you just lose the type checking that catches schema mismatches at compile time.
 
-Cross-language consumers (Go, Java, Python) are the explicit use case for Schema Registry → [[Schema Registry]].
+Cross-language consumers (Go, Java, Python) are the explicit use case for Schema Registry → [Schema Registry](https://sametgoktepe.github.io/eventferry/schema-registry).
 
 ---
 

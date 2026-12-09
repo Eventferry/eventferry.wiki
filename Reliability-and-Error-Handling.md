@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/reliability-and-error-handling](https://sametgoktepe.github.io/eventferry/reliability-and-error-handling)
+
 How eventferry classifies publish failures and reacts to each kind. The `errorKind` taxonomy is what lets the relay distinguish a transient blip from a poison record from a fenced producer — three failures that look identical at the wire level but want very different responses.
 
 ---
@@ -13,7 +16,7 @@ type PublishErrorKind =
   | "poison"           // record-level rejection, DLQ + dead
   | "backpressure"     // requeue WITHOUT attempts++
   | "quota"            // retry with longer backoff
-  | "fenced";          // producer epoch fenced — see [[Transactions and EOS]]
+  | "fenced";          // producer epoch fenced — see [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
 ```
 
 The relay reads `errorKind` to decide between retry / requeue / DLQ. If the publisher's classifier doesn't recognize an error, it defaults to `"retriable"` — the safe bias. At worst we retry an error that should have been skipped; in practice we'd rather over-retry than mis-classify a transient blip as terminal.
@@ -90,7 +93,7 @@ A `quota` failure at attempt 3 with `initialBackoffMs: 1000, factor: 2` lands at
 
 ### `fenced`
 
-See [[Transactions and EOS]] for the full story. Briefly: split out of `"fatal"` because some fences are transient (broker restart, network partition recovery). The publisher's `autoRecoverFromFence: true` does ONE transparent reconnect + retry before surfacing the fence to the relay.
+See [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos) for the full story. Briefly: split out of `"fatal"` because some fences are transient (broker restart, network partition recovery). The publisher's `autoRecoverFromFence: true` does ONE transparent reconnect + retry before surfacing the fence to the relay.
 
 ---
 
@@ -175,6 +178,6 @@ Publish attempt
 
 ## What's next
 
-- **DLQ enrichment + replay** → [[Dead-Letter Queue]]
-- **Producer-fenced restart deep-dive** → [[Transactions and EOS]]
-- **Configure the publisher's tuning** → [[Kafka Publisher]]
+- **DLQ enrichment + replay** → [Dead-Letter Queue](https://sametgoktepe.github.io/eventferry/dead-letter-queue)
+- **Producer-fenced restart deep-dive** → [Transactions and EOS](https://sametgoktepe.github.io/eventferry/transactions-and-eos)
+- **Configure the publisher's tuning** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)

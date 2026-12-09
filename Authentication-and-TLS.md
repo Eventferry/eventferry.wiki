@@ -1,3 +1,6 @@
+<!-- moved-to-docs -->
+> 📖 **This page has moved to the eventferry docs site:** [sametgoktepe.github.io/eventferry/authentication-and-tls](https://sametgoktepe.github.io/eventferry/authentication-and-tls)
+
 Every option for getting `KafkaPublisher` to authenticate against a real broker — TLS, SASL/PLAIN, SCRAM, OAUTHBEARER, mTLS, dev clusters with self-signed certs.
 
 eventferry treats **TLS verification as non-negotiable**. There is no `rejectUnauthorized: false` knob and there never will be — see [Dev cluster gotchas](#dev-cluster-with-a-self-signed-cert) for the right pattern.
@@ -130,7 +133,7 @@ const oauthBearerProvider = async () => {
 };
 ```
 
-For **AWS MSK IAM**, eventferry ships a turnkey version → [[AWS MSK IAM]].
+For **AWS MSK IAM**, eventferry ships a turnkey version → [AWS MSK IAM](https://sametgoktepe.github.io/eventferry/aws-msk-iam).
 
 ---
 
@@ -193,6 +196,6 @@ Not currently shipped. It's an enterprise on-prem-only mechanism that needs `lib
 
 ## What's next
 
-- **AWS-specific MSK IAM helper** → [[AWS MSK IAM]]
-- **Producer tuning + driver choice** → [[Kafka Publisher]]
-- **Production deployment checklist** → [[Operations Guide]]
+- **AWS-specific MSK IAM helper** → [AWS MSK IAM](https://sametgoktepe.github.io/eventferry/aws-msk-iam)
+- **Producer tuning + driver choice** → [Kafka Publisher](https://sametgoktepe.github.io/eventferry/kafka-publisher)
+- **Production deployment checklist** → [Operations Guide](https://sametgoktepe.github.io/eventferry/operations-guide)
